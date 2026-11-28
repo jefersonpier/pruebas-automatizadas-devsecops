@@ -32,7 +32,8 @@ pipeline {
         stage('Security Test') {
             steps {
                 echo 'Ejecutando OWASP Dependency-Check...'
-                dependencyCheck additionalArguments: '--scan requirements.txt --format ALL', odcInstallation: 'DependencyCheck'
+                dependencyCheck additionalArguments: '--scan requirements.txt --format ALL --nvdApiKey 80C22182-B38D-4CC6-9C4B-92105FC455CF', odcInstallation: 'DependencyCheck'
+                dependencyCheckPublisher pattern: 'dependency-check-report.xml'
             }
         }
         stage('Deploy') {
