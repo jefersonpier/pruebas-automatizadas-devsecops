@@ -12,8 +12,9 @@ pipeline {
         }
         stage('Test') {
             steps {
-                echo 'Creando entorno virtual e instalando dependencias...'
+                echo 'Instalando dependencias y ejecutando pruebas unitarias...'
                 sh '''
+                    rm -rf venv
                     python3 -m venv venv
                     ./venv/bin/pip install Flask==2.0.1 Werkzeug==2.0.1
                     ./venv/bin/python -m unittest test_app.py
